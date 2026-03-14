@@ -16,7 +16,7 @@ typedef struct LinkedList {
 
 LinkedList* createLinkedList(int (*compare)(void* a, void* b));
 void destroyLinkedList(LinkedList* list);
-void appendToLinkedList(LinkedList* list, void* data, int mode);
+void insertSorted(LinkedList* list, void* data);
 void* get(LinkedList* list, int index);
 void removeAt(LinkedList* list, int index);
 int getSize(LinkedList* list);

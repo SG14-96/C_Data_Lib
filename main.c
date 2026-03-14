@@ -15,16 +15,18 @@ void printInt(void* data)
 
 int main()
 {
-    LinkedList* list = createLinkedList(NULL);
+    LinkedList* list = createLinkedList(compareInts);
     if (list == NULL) {
         fprintf(stderr, "Failed to create linked list\n");
         return 1;
     }
-    list->compare = compareInts; // Set the compare function for integers
-    appendToLinkedList(list, &(int) { 5 }, 0);
-    appendToLinkedList(list, &(int) { 10 }, 0);
-    appendToLinkedList(list, &(int) { 3 }, 0);
-    appendToLinkedList(list, &(int) { 8 }, 0);
+
+    insertSorted(list, &(int) { 5 });
+    insertSorted(list, &(int) { 10 });
+    insertSorted(list, &(int) { 3 });
+    insertSorted(list, &(int) { 8 });
+    insertSorted(list, &(int) { 45 });
+    insertSorted(list, &(int) { 2 });
     printList(list, printInt);
     destroyLinkedList(list);
     return 0;
