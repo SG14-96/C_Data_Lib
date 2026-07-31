@@ -16,7 +16,7 @@ MAIN = $(BIN_DIR)/main
 TEST_BIN = $(BIN_DIR)/tests
 
 # Source files
-SOURCES = $(SRC_DIR)/linkedList.c
+SOURCES = $(wildcard $(SRC_DIR)/*.c)
 OBJECTS = $(SOURCES:.c=.o)
 
 # All targets
@@ -42,10 +42,10 @@ test: $(TEST_BIN)
 
 $(TEST_BIN): $(LIB)
 	@mkdir -p $(BIN_DIR)
-	@if [ -f $(TEST_DIR)/test_linkedList.c ]; then \
-		$(CC) $(CFLAGS) -o $@ $(TEST_DIR)/test_linkedList.c -L$(BIN_DIR) -ldatalib; \
+	@if [ -f $(TEST_DIR)/testLinkedList.c ]; then \
+		$(CC) $(CFLAGS) -o $@ $(TEST_DIR)/testLinkedList.c -L$(BIN_DIR) -ldatalib; \
 	else \
-		echo "Warning: No test file found at $(TEST_DIR)/test_linkedList.c"; \
+		echo "Warning: No test file found at $(TEST_DIR)/testLinkedList.c"; \
 	fi
 
 # Development target (compile and run main)
